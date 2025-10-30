@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Products 3 (Filter by Category)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Products 3</h1>
+  
+  <div id="filtered"></div> 
+  <div class="controls">
+    <button id="loadBtn">Load All Products</button>
+    <select id="catSelect"></select>
+    <button id="filterBtn">Filter</button>
+  </div>
+
+  <div id="result"></div>
+
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    var allProducts = []; 
+
+    function buildCategoryList(products) {
+      
+      var set = {};
+      for (var i = 0; i < products.length; i++) {
+        var cats = products[i].categories;
+        for (var j = 0; j < cats.length; j++) {
+          set[cats[j]] = true;
+        }
+      }
+      var list = Object.keys(set).sort();
+      var s = document.getElementById("catSelect");
+      s.innerHTML = "";
+      for (var k = 0; k < list.length; k++) {
+        var opt = document.createElement("option");
+        opt.value = list[k];
+        opt.textContent = list[k];
+        s.appendChild(opt);
+      }
+    }
+
+    function showAll(products) {
+      var html = "";
+      for (var i = 0; i < products.length; i++) {
+        var p = products[i];
+        html += '<div class="card">';
+        html += '<h2>' + p.name + '</h2>';
+        html += '<p>' + p.description + '</p>';
+        html += '<p><b>Price:</b> $' + (Math.round(p.price*100)/100) + '</p>';
+        html += '<p><b>Categories:</b> ' + p.categories.join(", ") + '</p>';
+        html += '</div>';
+      }
+      document.getElementById("result").innerHTML = html;
+    }
+
+    $("#loadBtn").on("click", function () {
+      $.get("products.json", function (data) {
+        allProducts = data;         
+        showAll(allProducts);    
+        buildCategoryList(allProducts); 
+      });
+    });
+
+    $("#filterBtn").on("click", function () {
+      var selected = document.getElementById("catSelect").value;
+      var names = [];
+      for (var i = 0; i < allProducts.length; i++) {
+        var p = allProducts[i];
+
+        if (p.categories.indexOf(selected) !== -1) {
+          names.push(p.name);
+        }
+      }
+      document.getElementById("filtered").innerHTML =
+        "<h3>Matches:</h3>" + names.join("<br>");
+    });
+  </script>
+</body>
+</html>

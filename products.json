@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Eco Dog Collar",
+    "description": "Adjustable collar made from recycled nylon.",
+    "price": 12.99,
+    "categories": ["accessories", "eco"]
+  },
+  {
+    "name": "Peanut Butter Treats",
+    "description": "Bite-sized oven-baked biscuits.",
+    "price": 6.5,
+    "categories": ["treats", "food"]
+  },
+  {
+    "name": "Squeaky Bone",
+    "description": "Durable squeaky toy for fetch and chew.",
+    "price": 8.0,
+    "categories": ["toys"]
+  },
+  {
+    "name": "Raincoat (Yellow)",
+    "description": "Waterproof coat.",
+    "price": 19.99,
+    "categories": ["apparel", "outdoors"]
+  },
+  {
+    "name": "Stainless Bowl",
+    "description": "water bowl.",
+    "price": 9.25,
+    "categories": ["food", "accessories"]
+  },
+  {
+    "name": "Rope Tug",
+    "description": "Cotton rope toy for tug games.",
+    "price": 7.75,
+    "categories": ["toys", "outdoors"]
+  }
+]

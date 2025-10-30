@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Products 1 (JSON ➜ String)</title>
+</head>
+<body>
+  <h1>Products 1</h1>
+
+  <script>
+    // JSON-like JS object 
+    var products = [
+      { name: "Eco Dog Collar", description: "Adjustable collar made from recycled nylon.", price: 12.99, categories: ["accessories","eco"] },
+      { name: "Peanut Butter Treats", description: "Bite-sized oven-baked biscuits.", price: 6.5, categories: ["treats","food"] },
+      { name: "Squeaky Bone", description: "Durable squeaky toy for fetch and chew.", price: 8.0, categories: ["toys"] },
+      { name: "Raincoat (Yellow)", description: "Waterproof coat with reflective stripe.", price: 19.99, categories: ["apparel","outdoors"] },
+      { name: "Stainless Bowl", description: "Non-slip food/water bowl.", price: 9.25, categories: ["food","accessories"] },
+      { name: "Rope Tug", description: "Cotton rope toy for tug games.", price: 7.75, categories: ["toys","outdoors"] }
+    ];
+
+    // Turn the object into a JSON string 
+    var s = JSON.stringify(products);
+    // Display 
+    document.write(s); 
+  </script>
+</body>
+</html>

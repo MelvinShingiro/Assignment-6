@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Products 2 </title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Products 2</h1>
+
+  <button id="loadBtn">Load Products</button>
+  <div id="result"></div>
+
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    // Money formatter 
+    function showMoney(num) {
+      var rounded = Math.round(num * 100) / 100;
+      var dollars = Math.floor(rounded);
+      var cents = Math.round((rounded - dollars) * 100);
+      if (cents < 10) { return dollars + ".0" + cents; }
+      else { return dollars + "." + cents; }
+    }
+
+    $("#loadBtn").on("click", function () {
+      // Read the JSON file 
+      $.get("products.json", function (data) {
+       
+        var html = "";
+        for (var i = 0; i < data.length; i++) {
+          var p = data[i];
+          html += '<div class="card">';
+          html += '<h2>' + p.name + '</h2>';
+          html += '<p>' + p.description + '</p>';
+          html += '<p><b>Price:</b> $' + showMoney(p.price) + '</p>';
+          html += '<p><b>Categories:</b> ' + p.categories.join(", ") + '</p>';
+          html += '</div>';
+        }
+        document.getElementById("result").innerHTML = html; 
+      });
+    });
+  </script>
+</body>
+</html>

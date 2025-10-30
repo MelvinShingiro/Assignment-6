@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dog Breeds (Dog API v2)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Dog Breeds (Dog API v2)</h1>
+
+  <div class="controls">
+    <label>Page #: <input id="pageNum" type="number" min="1" max="24"value="1"></label>
+    <label>Page size: <input id="pageSize" type="number" min="1" max="40" value="12"></label>
+    <button id="goBtn">Load Breeds</button>
+  </div>
+
+  <div id="api-output"></div>
+
+  <script>
+
+
+  function formatLife(at) {
+    var life = at.life || at.life_span;   
+    if (!life) return "N/A";
+
+    if (typeof life === "object") {
+      var min = life.min || (life.human && life.human.min);
+      var max = life.max || (life.human && life.human.max);
+      if (min && max) return min + "–" + max + " years";
+      if (min) return min + " years";
+      if (max) return max + " years";
+
+      return "N/A";
+    }
+
+    return String(life);
+  }
+
+  function breedCard(b) {
+    var at = (b && b.attributes) ? b.attributes : {};
+    var name = at.name || "Unknown";
+    var lifeText = formatLife(at);
+    var hypo;
+    if (at.hypoallergenic === true) { hypo = "Yes"; }
+    else if (at.hypoallergenic === false) { hypo = "No"; }
+    else { hypo = "N/A"; }
+
+    var html = "";
+    html += '<div class="card">';
+    html += '<h2>' + name + '</h2>';
+    html += '<p><b>Life span:</b> ' + lifeText + '</p>';
+    html += '<p><b>Hypoallergenic:</b> ' + hypo + '</p>';
+    html += '</div>';
+    return html;
+  }
+
+
+    function loadBreeds() {
+      var p = parseInt(document.getElementById("pageNum").value, 10);
+      var s = parseInt(document.getElementById("pageSize").value, 10);
+
+      var url = "https://dogapi.dog/api/v2/breeds?page[number]=" + p + "&page[size]=" + s;
+
+      fetch(url)
+        .then(function(res) { return res.json(); })      
+        .then(function(obj) {
+          var list = (obj && obj.data) ? obj.data : [];
+          var html = "";
+          for (var i = 0; i < list.length; i++) {
+            html += breedCard(list[i]);
+          }
+          document.getElementById("api-output").innerHTML = html; 
+        })
+        .catch(function(err) {
+          document.getElementById("api-output").innerHTML =
+            "<p>Sorry, something went wrong.</p>";
+          console.log(err);
+        });
+    }
+
+    document.getElementById("goBtn").addEventListener("click", loadBreeds);
+
+    loadBreeds();
+  </script>
+
+  <hr>
+
+
+  <section>
+    <h2>About this API</h2>
+    <p><b>API chosen:</b> Dog API v2 (dogapi.dog). I picked it because it is free, returns JSON, and has simple endpoints for browsing dog breeds (also I am a HUGE dog person).</p>
+    <p><b>website:</b> https://dogapi.dog/docs/api-v2</p>
+    <p><b>Parameters used:</b> I pass <code>page[number]</code> and <code>page[size]</code> to paginate the list of breeds (example: page 1, 12 breeds per page).</p>
+    <p><b>Example use case:</b> A shelter website could show “12 random breeds per page” with short facts to help adopters browse and learn.</p>
+  </section>
+</body>
+</html>

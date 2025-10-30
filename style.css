@@ -1,0 +1,16 @@
+
+body { font-family: Arial, sans-serif; margin: 16px; }
+h1 { margin-bottom: 8px; }
+
+.controls { margin: 8px 0; }
+label { margin-right: 8px; }
+input, select { padding: 3px 6px; }
+button { padding: 4px 8px; cursor: pointer; }
+
+.card { border: 1px solid #ccc; padding: 8px; margin: 8px 0; }
+
+#result, #filtered, #api-output { margin-top: 8px; }
+
+.small { font-size: 0.95rem; }
+
+.note { margin-top: 12px; padding: 8px; border: 1px solid #ddd; }
